@@ -32,4 +32,10 @@ struct `W3C.XML.Schema.2.Datatype Tests` {
         #expect(try W3C.XML.Schema.`2`.QName(" Order ", in: scope) == .init(namespace: try .init("urn:shop"), local: "Order"))
         #expect(try W3C.XML.Schema.`2`.QName("Order", in: .init()).namespace == nil)
     }
+
+    @Test
+    func `a text that is no XML name is refused`() {
+        #expect(throws: W3C.XML.Schema.`2`.Error.name("")) { try W3C.XML.Schema.`2`.QName("  ", in: .init()) }
+        #expect(throws: W3C.XML.Schema.`2`.Error.name("1st")) { try W3C.XML.Schema.`2`.QName("1st", in: .init()) }
+    }
 }

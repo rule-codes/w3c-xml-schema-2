@@ -25,7 +25,14 @@ extension W3C.XML.Schema.`2`.QName {
     }
 
     public init(_ text: String, in scope: W3C.XML.Namespace.Scope) throws(W3C.XML.Schema.`2`.Error) {
-        try self.init(W3C.XML.Name(String(text.drop(while: \.isWhitespace).prefix { !$0.isWhitespace })), in: scope)
+        let token = String(text.drop(while: \.isWhitespace).prefix { !$0.isWhitespace })
+        let name: W3C.XML.Name
+        do throws(W3C.XML.Name.Error) {
+            name = try W3C.XML.Name(token)
+        } catch {
+            throw .name(token)
+        }
+        try self.init(name, in: scope)
     }
 
     public init(_ datatype: W3C.XML.Schema.`2`.Datatype) {

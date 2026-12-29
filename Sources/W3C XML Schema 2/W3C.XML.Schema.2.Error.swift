@@ -4,6 +4,8 @@ extension W3C.XML.Schema.`2` {
 
         case prefix(String)
 
+        case name(String)
+
         case missing(attribute: String, of: String)
 
         case value(String, attribute: String, of: String)
