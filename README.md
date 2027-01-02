@@ -8,6 +8,8 @@ Class: standard.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
+Only this package's own tests cover it: no public test program and no public test data does.
+
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/w3c-xml-schema-2", branch: "main")`
@@ -48,7 +50,9 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-The edition: XML Schema Part 2: Datatypes, second edition, W3C Recommendation of 28 October 2004, with the datatypes and facets that version 1.1 (5 April 2012) adds.
+- The values of the datatypes: a datatype is named, and its text is read by whoever needs the value
+- Checking a text against facets: facets are read into values and not enforced
 
-- The values of the datatypes: a datatype is named, and its text is read by whoever needs the value.
-- A text is not checked against facets.
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
